@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo-banner.png" alt="SmartWaste" width="720" />
+</p>
+
 # SmartWaste — Client
 
 The Next.js frontend for **SmartWaste**, a smart waste collection and recycling platform. Customers book doorstep pickups and pay online, operators schedule/collect/process waste, and admins manage categories, areas, recycling centers, operators and every request.
