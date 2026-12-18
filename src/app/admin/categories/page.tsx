@@ -581,7 +581,7 @@ export default function AdminCategoriesPage() {
                   {uploading ? <LoaderCircle className="h-4 w-4 animate-spin text-[#0F6B46]" /> : <ImagePlus className="h-4 w-4 text-[#0F6B46]" />}
                   {uploading ? "Uploading…" : form.image ? "Replace image" : "Upload image"}
                 </label>
-                <p className="mt-2 text-[11px] leading-relaxed text-muted">JPG, PNG or WebP · up to 5 MB. Uploaded securely to Cloudinary.</p>
+                <p className="mt-2 text-[11px] leading-relaxed text-muted">JPG, PNG or WebP · up to 5 MB. Uploaded securely to ImgBB.</p>
                 {uploadError ? <p className="mt-1 text-[11px] font-medium text-red-600">{uploadError}</p> : null}
                 {formErrors.image ? <p className="mt-1 text-[11px] font-medium text-red-600">{formErrors.image}</p> : null}
               </div>

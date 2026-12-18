@@ -5,7 +5,7 @@ export const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export type UploadFolder = "categories" | "profiles" | "waste" | "proof";
 
-/** Client-side validation — the server and Cloudinary validate again. */
+/** Client-side validation — the server and the image host validate again. */
 export function validateImageFile(file: File): string | null {
   if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
     return "Invalid file type. Please choose a JPG, PNG or WebP image.";

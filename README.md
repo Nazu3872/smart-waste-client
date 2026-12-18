@@ -48,7 +48,7 @@ Signing in redirects each role to its home: customer â†’ `/dashboard`, oper
 
 **Operator** — dashboard with assigned-work cards, monthly collections, waste-by-category charts and status overview; assigned requests only, with search, filters, sorting and pagination; schedule confirmation; collection recording with actual weight per item, collection date, notes and proof photo; server-calculated final fee confirmation; and recycling processing (recyclable/non-recyclable split per item, active center, save as pending or processed, then complete).
 
-**Admin** — nine KPI cards, aggregation charts, area-wise performance, recycling-center performance, status and payment distributions; waste category CRUD with Cloudinary uploads and example chips (used categories deactivate instead of delete); operator management with one-time credential dialog and history-aware deletion; service area and recycling center CRUD with `409`-aware deletion; all requests with advanced search, multi-filter, sorting, pagination, approve + assign, reject, reassign, cancel and guarded delete; in-app notifications.
+**Admin** — nine KPI cards, aggregation charts, area-wise performance, recycling-center performance, status and payment distributions; waste category CRUD with ImgBB/Cloudinary image uploads and example chips (used categories deactivate instead of delete); operator management with one-time credential dialog and history-aware deletion; service area and recycling center CRUD with `409`-aware deletion; all requests with advanced search, multi-filter, sorting, pagination, approve + assign, reject, reassign, cancel and guarded delete; in-app notifications.
 
 ## Tech stack
 
