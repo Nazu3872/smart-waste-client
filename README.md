@@ -12,8 +12,8 @@ This app talks to the companion API in the [`smart-waste-server`](https://github
 
 | Service | URL |
 | --- | --- |
-| Frontend (Vercel) | _to be added after deployment_ |
-| Backend API (Render) | _to be added after deployment_ |
+| Frontend (Vercel) | https://smart-waste-client.vercel.app |
+| Backend API (Vercel) | https://smart-waste-server-rouge.vercel.app |
 | Server repository | https://github.com/Nazu3872/smart-waste-server |
 
 ## Demo accounts
@@ -38,7 +38,7 @@ The admin is created by `npm run seed:admin` in the server repo; operator and cu
 | Operator | `/operator/dashboard`, `/operator/requests`, `/operator/requests/[id]`, `/operator/recycling`, `/operator/recycling/[id]`, `/operator/profile` |
 | Admin | `/admin/dashboard`, `/admin/categories`, `/admin/operators`, `/admin/areas`, `/admin/recycling-centers`, `/admin/requests`, `/admin/requests/[id]` |
 
-Signing in redirects each role to its home: customer → `/dashboard`, operator → `/operator/dashboard`, admin → `/admin/dashboard`.
+Signing in redirects each role to its home: customer â†’ `/dashboard`, operator â†’ `/operator/dashboard`, admin â†’ `/admin/dashboard`.
 
 ## Features
 
@@ -97,11 +97,11 @@ The client and the server must point at the **same** MongoDB database, because B
 
 ```
 src/
-├── app/            # public, auth, customer, operator and admin routes
-├── components/     # UI, layout, charts and shared request parts
-└── lib/            # auth, API client, types, constants, helpers
+â”œâ”€â”€ app/            # public, auth, customer, operator and admin routes
+â”œâ”€â”€ components/     # UI, layout, charts and shared request parts
+â””â”€â”€ lib/            # auth, API client, types, constants, helpers
 public/
-└── categories/     # category illustrations
+â””â”€â”€ categories/     # category illustrations
 ```
 
 ## Scripts
@@ -117,5 +117,5 @@ public/
 
 1. Import this repository with **Root Directory** set to the repo root.
 2. Framework preset: Next.js.
-3. Add every variable from the environment table; point `NEXT_PUBLIC_API_URL` at the Render API and `BETTER_AUTH_URL` / `NEXT_PUBLIC_APP_URL` at the Vercel URL.
+3. Add every variable from the environment table; point `NEXT_PUBLIC_API_URL` at the server URL (`https://smart-waste-server-rouge.vercel.app`) and `BETTER_AUTH_URL` / `NEXT_PUBLIC_APP_URL` at the client URL (`https://smart-waste-client.vercel.app`).
 4. If Google login is enabled, add the production URL to the OAuth authorized origins and redirect URIs.
