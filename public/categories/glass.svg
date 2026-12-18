@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="480" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7F5EC"/>
+      <stop offset="1" stop-color="#CDE9D8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#6FC08E"/>
+      <stop offset="1" stop-color="#0F6B46"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#F7CE7E"/>
+      <stop offset="1" stop-color="#D99A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <circle cx="402" cy="72" r="74" fill="#ffffff" opacity="0.5"/>
+  <circle cx="84" cy="250" r="90" fill="#ffffff" opacity="0.35"/>
+  <ellipse cx="240" cy="278" rx="172" ry="18" fill="#0C2B22" opacity="0.08"/>
+
+  <!-- tall green bottle -->
+  <g transform="translate(176 44)">
+    <rect x="38" y="0" width="30" height="24" rx="6" fill="#0C2B22"/>
+    <path d="M30 24h46l8 44v138a14 14 0 0 1-14 14H36a14 14 0 0 1-14-14V68l8-44Z" fill="url(#green)" opacity="0.92"/>
+    <rect x="28" y="102" width="50" height="52" rx="6" fill="#F8F7F1" opacity="0.9"/>
+    <path d="M38 120h30M38 134h20" stroke="#0F6B46" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+    <path d="M36 74v92" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+  </g>
+
+  <!-- amber jar -->
+  <g transform="translate(98 128)">
+    <rect x="8" y="0" width="66" height="18" rx="7" fill="#0C2B22" opacity="0.85"/>
+    <rect x="0" y="14" width="82" height="112" rx="22" fill="url(#amber)" opacity="0.95"/>
+    <rect x="16" y="46" width="50" height="44" rx="8" fill="#FFFDF7" opacity="0.85"/>
+    <path d="M26 60h30M26 74h18" stroke="#B77E1E" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+    <path d="M14 40v58" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+  </g>
+
+  <!-- blue jar -->
+  <g transform="translate(292 138)">
+    <rect x="10" y="0" width="60" height="16" rx="7" fill="#0C2B22" opacity="0.8"/>
+    <rect x="0" y="12" width="80" height="100" rx="20" fill="#8FD0E8"/>
+    <rect x="14" y="42" width="52" height="40" rx="8" fill="#FFFDF7" opacity="0.85"/>
+    <path d="M24 55h32M24 68h20" stroke="#2F7FB8" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    <path d="M13 36v50" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  </g>
+
+  <!-- small bottle lying -->
+  <g transform="translate(322 84) rotate(28)">
+    <rect x="0" y="14" width="22" height="18" rx="5" fill="#0C2B22"/>
+    <path d="M20 12h22l14 12v44a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10V24l0-12Z" fill="#6FC08E" opacity="0.9"/>
+  </g>
+
+  <!-- sparkles -->
+  <path d="M118 78l6 14 14 6-14 6-6 14-6-14-14-6 14-6 6-14Z" fill="#0F6B46" opacity="0.3"/>
+  <path d="M398 214l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#F2B84B"/>
+  <circle cx="86" cy="106" r="7" fill="#F2B84B" opacity="0.7"/>
+</svg>

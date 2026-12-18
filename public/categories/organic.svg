@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="480" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0F7E0"/>
+      <stop offset="1" stop-color="#DDEEC0"/>
+    </linearGradient>
+    <linearGradient id="bin" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#1E8A5E"/>
+      <stop offset="1" stop-color="#0C2B22"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <circle cx="398" cy="72" r="76" fill="#ffffff" opacity="0.5"/>
+  <circle cx="82" cy="248" r="88" fill="#ffffff" opacity="0.4"/>
+  <ellipse cx="240" cy="280" rx="172" ry="18" fill="#0C2B22" opacity="0.09"/>
+
+  <!-- compost bin -->
+  <g transform="translate(176 112)">
+    <rect x="0" y="18" width="128" height="134" rx="18" fill="url(#bin)"/>
+    <rect x="-8" y="6" width="144" height="24" rx="12" fill="#0F6B46"/>
+    <rect x="34" y="-8" width="60" height="16" rx="8" fill="#0C2B22"/>
+    <path d="M26 58h22M54 58h22M82 58h22M26 88h22M54 88h22M82 88h22M26 118h22M54 118h22M82 118h22" stroke="#C9F26B" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+    <!-- leaves sprouting out of bin -->
+    <path d="M64 14C64 -6 76 -20 94 -26 94 -6 84 10 64 14Z" fill="#7CCB5C"/>
+    <path d="M64 14C64 0 52 -12 34 -18 34 -2 44 10 64 14Z" fill="#4FAE5A"/>
+    <path d="M64 14V-6" stroke="#0F6B46" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- apple core -->
+  <g transform="translate(84 148)">
+    <path d="M20 14c12-10 24-10 36 0 4-14 18-14 26-6-8 8-18 8-24 4 8 16 4 34-8 50-6 8-18 8-24 0-12-16-16-34-8-50-6 4-16 4-24-4 8-8 22-8 26 6Z" fill="#F6E7B8"/>
+    <path d="M38 0c0-8 4-14 12-18" stroke="#7A5A2E" stroke-width="4" stroke-linecap="round"/>
+    <path d="M44 -10c8-8 18-8 26-2-6 8-16 10-26 2Z" fill="#4FAE5A"/>
+    <path d="M28 28l-2 8M48 26l2 10M36 50l2 8" stroke="#C9A86A" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- banana peel -->
+  <g transform="translate(304 168) rotate(8)">
+    <path d="M40 10c18 0 30 14 34 34-16-2-28-10-34-22-6 12-18 20-34 22 4-20 16-34 34-34Z" fill="#F2B84B"/>
+    <path d="M40 14v28" stroke="#B77E1E" stroke-width="4" stroke-linecap="round"/>
+    <path d="M6 44c-10 6-14 16-10 28 12-2 20-10 24-22" fill="#E3A64A"/>
+    <path d="M74 44c10 6 14 16 10 28-12-2-20-10-24-22" fill="#E3A64A"/>
+    <path d="M36 8h8v-12h-8z" fill="#7A5A2E"/>
+  </g>
+
+  <!-- leaves & dots -->
+  <path d="M328 84c14-14 30-16 48-8-6 18-22 26-44 20" fill="#7CCB5C"/>
+  <path d="M328 84c14-4 26-6 38-8" stroke="#0F6B46" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M110 92c-8-10-8-20-2-30 12 6 16 16 12 28" fill="#4FAE5A"/>
+  <circle cx="404" cy="236" r="8" fill="#F2B84B"/>
+  <circle cx="70" cy="112" r="6" fill="#0F6B46" opacity="0.35"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="480" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E3F4F8"/>
+      <stop offset="1" stop-color="#CBE9F2"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#8FD0E8"/>
+      <stop offset="1" stop-color="#4A9BB8"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <circle cx="400" cy="70" r="78" fill="#ffffff" opacity="0.45"/>
+  <circle cx="78" cy="256" r="92" fill="#ffffff" opacity="0.35"/>
+  <ellipse cx="240" cy="276" rx="170" ry="18" fill="#0C2B22" opacity="0.08"/>
+
+  <!-- back bottle -->
+  <g transform="translate(292 92) rotate(8)">
+    <rect x="30" y="0" width="26" height="20" rx="6" fill="#F2B84B"/>
+    <path d="M22 22h42l10 30v84a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12V52l10-30Z" fill="#B7E3F0"/>
+    <rect x="22" y="72" width="42" height="30" rx="4" fill="#ffffff" opacity="0.8"/>
+    <path d="M14 112h58" stroke="#4A9BB8" stroke-width="4" opacity="0.5"/>
+  </g>
+
+  <!-- front bottle -->
+  <g transform="translate(150 56)">
+    <rect x="44" y="0" width="34" height="26" rx="8" fill="#0F6B46"/>
+    <path d="M32 28h58l14 40v118a16 16 0 0 1-16 16H34a16 16 0 0 1-16-16V68l14-40Z" fill="url(#bottle)"/>
+    <rect x="30" y="96" width="62" height="46" rx="6" fill="#F8F7F1" opacity="0.9"/>
+    <path d="M42 112h34M42 124h24" stroke="#0F6B46" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+    <path d="M20 70c22 6 64 6 84 0" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M34 84v98" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <!-- small tub -->
+  <g transform="translate(248 150)">
+    <rect x="0" y="10" width="82" height="66" rx="14" fill="#F2B84B"/>
+    <rect x="-5" y="0" width="92" height="20" rx="10" fill="#F7CE7E"/>
+    <rect x="16" y="36" width="50" height="22" rx="6" fill="#ffffff" opacity="0.75"/>
+    <path d="M26 47h30" stroke="#B77E1E" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- recycling arrows badge -->
+  <g transform="translate(76 84)">
+    <circle cx="36" cy="36" r="36" fill="#0F6B46"/>
+    <path d="M36 18l11 18H25l11-18Z" fill="#C9F26B"/>
+    <path d="M50 44l11 18H39l11-18Z" fill="#F8F7F1" opacity="0.9"/>
+    <path d="M22 44l11 18H11l11-18Z" fill="#F8F7F1" opacity="0.9"/>
+  </g>
+  <circle cx="404" cy="206" r="10" fill="#0F6B46" opacity="0.25"/>
+  <circle cx="118" cy="58" r="6" fill="#F2B84B"/>
+</svg>
