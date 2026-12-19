@@ -171,10 +171,10 @@ export default function HomePage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link href="/dashboard/request-pickup" className="btn btn-primary h-12 min-h-0 gap-2 rounded-full px-6 text-sm shadow-lg shadow-emerald-900/15">
-                Request a pickup <ArrowRight className="h-4 w-4" />
+                Request Pickup <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/waste-categories" className="btn h-12 min-h-0 rounded-full border border-line bg-white px-6 text-sm text-ink shadow-none hover:bg-cream">
-                Browse waste categories
+              <Link href="/services" className="btn h-12 min-h-0 gap-2 rounded-full border border-line bg-white px-6 text-sm text-ink shadow-none hover:bg-cream">
+                Explore Services <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-muted">
@@ -375,7 +375,7 @@ export default function HomePage() {
                   <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">{truncate(cat.description, 110)}</p>
                   <div className="mt-5 flex items-center justify-between gap-3">
                     <Link href="/waste-categories" className="text-xs font-semibold text-muted transition hover:text-[#0F6B46]">
-                      Details
+                      Learn More
                     </Link>
                     <Link
                       href={`/dashboard/request-pickup?category=${cat._id}`}

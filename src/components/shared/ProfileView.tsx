@@ -16,7 +16,7 @@ import { ActiveBadge } from "@/components/ui/Badges";
 
 const PHONE_RE = /^[0-9+\-\s()]{6,20}$/;
 
-export function ProfileView({ mode }: { mode: "customer" | "operator" }) {
+export function ProfileView({ mode }: { mode: "customer" | "operator" | "admin" }) {
   const [profile, setProfile] = useState<MeProfile | null>(null);
   const [stats, setStats] = useState<OperatorProfileData["stats"] | null>(null);
   const [loading, setLoading] = useState(true);
@@ -161,7 +161,9 @@ export function ProfileView({ mode }: { mode: "customer" | "operator" }) {
         description={
           mode === "operator"
             ? "Manage your operator account details and see your collection impact."
-            : "Manage your personal details and profile photo."
+            : mode === "admin"
+              ? "Manage your administrator account details and profile photo."
+              : "Manage your personal details and profile photo."
         }
       />
 

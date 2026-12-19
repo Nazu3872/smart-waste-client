@@ -218,6 +218,8 @@ export interface CustomerDashboardData {
 export interface OperatorDashboardData {
   cards: {
     assignedRequests: number;
+    newAssignedRequests: number;
+    scheduledPickups: number;
     upcomingPickups: number;
     collectedRequests: number;
     awaitingPayment: number;
@@ -268,11 +270,14 @@ export interface AdminDashboardData {
     totalRequests: number;
     pendingApproval: number;
     activePickups: number;
+    scheduledPickups: number;
     awaitingPayment: number;
     completedRequests: number;
     totalCustomers: number;
+    totalOperators: number;
     activeOperators: number;
     totalWasteCollected: number;
+    totalRecycledWaste: number;
     totalRevenue: number;
   };
   extra: {

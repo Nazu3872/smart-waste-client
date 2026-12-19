@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Building2,
+  CalendarClock,
   ClipboardCheck,
   ClipboardList,
   Clock,
@@ -119,16 +120,19 @@ export default function AdminDashboardPage() {
         </div>
       ) : (
         <>
-          {/* 9 stat cards */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {/* 12 stat cards */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             <StatCard label="Total requests" value={cards ? cards.totalRequests : "—"} icon={ClipboardList} tone="forest" loading={loading} hint={extra ? `${extra.cancelledOrRejected} rejected or cancelled` : undefined} />
             <StatCard label="Pending approval" value={cards ? cards.pendingApproval : "—"} icon={Hourglass} tone="amber" loading={loading} hint="Requested, waiting for review" />
             <StatCard label="Active pickups" value={cards ? cards.activePickups : "—"} icon={Truck} tone="sky" loading={loading} hint="Approved or scheduled" />
+            <StatCard label="Scheduled Pickups" value={cards ? cards.scheduledPickups : "—"} icon={CalendarClock} tone="sky" loading={loading} hint="Pickup schedule confirmed" />
             <StatCard label="Awaiting payment" value={cards ? cards.awaitingPayment : "—"} icon={Clock} tone="amber" loading={loading} hint="Collected, final fee ready" />
             <StatCard label="Completed requests" value={cards ? cards.completedRequests : "—"} icon={CheckCircle2} tone="emerald" loading={loading} hint="Paid and fully recycled" />
             <StatCard label="Customers" value={cards ? cards.totalCustomers : "—"} icon={Users} tone="sand" loading={loading} hint="Registered customer accounts" />
+            <StatCard label="Total Operators" value={cards ? cards.totalOperators : "—"} icon={Users} tone="sand" loading={loading} hint={cards ? `${cards.activeOperators} active operator account(s)` : "All operator accounts"} />
             <StatCard label="Active operators" value={cards ? cards.activeOperators : "—"} icon={UserRound} tone="lime" loading={loading} hint={extra ? `${extra.totalOperators} operator account(s) in total` : undefined} />
             <StatCard label="Waste collected" value={cards ? formatWeight(cards.totalWasteCollected, 1) : "—"} icon={Weight} tone="emerald" loading={loading} hint={extra ? `${formatWeight(extra.recyclableWeight, 1)} recyclable recovered` : undefined} />
+            <StatCard label="Total Recycled Waste" value={cards ? formatWeight(cards.totalRecycledWaste, 1) : "—"} icon={Recycle} tone="emerald" loading={loading} hint="Recyclable material recovered and processed" />
             <StatCard label="Total revenue" value={cards ? formatTaka(cards.totalRevenue, 0) : "—"} icon={Wallet} tone="forest" loading={loading} hint={extra ? `${extra.totalPayments} verified payment(s)` : undefined} />
           </div>
 
@@ -198,13 +202,22 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Charts row 1 */}
-          <div className="grid gap-6 xl:grid-cols-2">
+          <div className="grid gap-6 xl:grid-cols-3">
             <ChartCard title="Monthly waste collected" subtitle="Actual collected weight over the last 6 months." loading={loading}>
               <MonthlyAreaChart
                 data={(charts?.monthlyWaste ?? []).map((m) => ({ label: m.month, value: m.weight }))}
                 name="Waste collected"
                 unit="kg"
                 color="#0F6B46"
+              />
+            </ChartCard>
+            <ChartCard title="Monthly Collection Requests" subtitle="Pickup requests with collected items per month." loading={loading}>
+              <MonthlyBarChart
+                data={(charts?.monthlyWaste ?? []).map((m) => ({ label: m.month, value: m.requests }))}
+                name="Collection requests"
+                unit="requests"
+                color="#4A9BB8"
+                formatter={(n) => formatNumber(n, 0)}
               />
             </ChartCard>
             <ChartCard title="Monthly revenue" subtitle="Verified payments received over the last 6 months." loading={loading}>

@@ -253,6 +253,9 @@ export default function OperatorRequestsPage() {
                         <td className="px-4 py-3.5 text-xs">
                           <ItemSummary items={r.items} />
                           <p className="mt-0.5 text-[11px] text-muted">{refName(r.pickup?.areaName, "—")}</p>
+                          {r.pickup?.address ? (
+                            <p className="mt-0.5 text-[11px] leading-relaxed text-muted">{r.pickup.address}</p>
+                          ) : null}
                         </td>
                         <td className="px-4 py-3.5">
                           {r.schedule?.date ? (
@@ -307,8 +310,13 @@ export default function OperatorRequestsPage() {
                         <UserRound className="h-3.5 w-3.5 text-muted" /> {customer?.name || "—"}
                       </p>
                       <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
-                        <MapPin className="h-3.5 w-3.5" /> {refName(r.pickup?.areaName, "—")} · <ItemSummary items={r.items} />
+                        <MapPin className="h-3.5 w-3.5 shrink-0" /> {refName(r.pickup?.areaName, "—")} · <ItemSummary items={r.items} />
                       </p>
+                      {r.pickup?.address ? (
+                        <p className="mt-1.5 flex items-start gap-1.5 text-[11px] leading-relaxed text-muted">
+                          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {r.pickup.address}
+                        </p>
+                      ) : null}
                       <div className="mt-2.5 flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 text-[11px] text-muted">
                           <CalendarClock className="h-3.5 w-3.5" />

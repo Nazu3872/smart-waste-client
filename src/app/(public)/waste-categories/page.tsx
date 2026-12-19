@@ -30,6 +30,11 @@ export default function WasteCategoriesPage() {
       setFailed(false);
       const data = await api<Category[]>("/api/public/categories?limit=50", { auth: false });
       setCategories(data);
+      const requestedId = new URLSearchParams(window.location.search).get("category");
+      if (requestedId) {
+        const match = data.find((c) => c._id === requestedId);
+        if (match) setSelected(match);
+      }
     } catch {
       setFailed(true);
     } finally {

@@ -6,6 +6,7 @@ import {
   ArrowRight,
   CalendarClock,
   CheckCircle2,
+  ClipboardCheck,
   ClipboardList,
   Clock,
   Hourglass,
@@ -86,10 +87,11 @@ export default function OperatorDashboardPage() {
         </div>
       ) : (
         <>
-          {/* 5 stat cards */}
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          {/* 6 stat cards */}
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <StatCard label="Assigned requests" value={cards ? cards.assignedRequests : "—"} icon={ClipboardList} tone="forest" loading={loading} hint="All requests assigned to you" />
-            <StatCard label="Upcoming pickups" value={cards ? cards.upcomingPickups : "—"} icon={Truck} tone="amber" loading={loading} hint="Approved or scheduled" />
+            <StatCard label="New Assigned Requests" value={cards ? cards.newAssignedRequests : "—"} icon={ClipboardCheck} tone="amber" loading={loading} hint="Approved — waiting for you to confirm a schedule" />
+            <StatCard label="Scheduled Pickups" value={cards ? cards.scheduledPickups : "—"} icon={CalendarClock} tone="sky" loading={loading} hint="Schedule confirmed and ready for collection" />
             <StatCard label="Collected requests" value={cards ? cards.collectedRequests : "—"} icon={Scale} tone="lime" loading={loading} hint="Collected, awaiting payment, paid or done" />
             <StatCard label="Awaiting payment" value={cards ? cards.awaitingPayment : "—"} icon={Hourglass} tone="sky" loading={loading} hint="Waiting for the customer to pay" />
             <StatCard label="Completed requests" value={cards ? cards.completedRequests : "—"} icon={CheckCircle2} tone="emerald" loading={loading} hint="Recycling fully processed" />

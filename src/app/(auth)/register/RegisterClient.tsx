@@ -47,7 +47,8 @@ export default function RegisterClient() {
     if (name.length < 2) next.name = "Name must be at least 2 characters.";
     else if (name.length > 80) next.name = "Name is too long.";
     if (!EMAIL_RE.test(email)) next.email = "Please enter a valid email address.";
-    if (phone && !PHONE_RE.test(phone)) next.phoneNumber = "Please enter a valid phone number.";
+    if (!phone) next.phoneNumber = "Phone number is required.";
+    else if (!PHONE_RE.test(phone)) next.phoneNumber = "Please enter a valid phone number.";
     if (form.password.length < 8) next.password = "Password must be at least 8 characters.";
     else if (!/[A-Za-z]/.test(form.password) || !/[0-9]/.test(form.password)) next.password = "Password must include at least one letter and one number.";
     if (!form.confirmPassword) next.confirmPassword = "Please confirm your password.";
@@ -159,9 +160,7 @@ export default function RegisterClient() {
         </label>
 
         <label className="block">
-          <span className="label-text-sm">
-            Phone number <span className="font-normal text-muted">(optional)</span>
-          </span>
+          <span className="label-text-sm">Phone number</span>
           <span className="relative mt-1.5 block">
             <Phone className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
             <input
@@ -172,6 +171,7 @@ export default function RegisterClient() {
               placeholder="+880 17XX-XXXXXX"
               className={`${fieldClass("phoneNumber")} pl-11`}
               aria-invalid={Boolean(errors.phoneNumber)}
+              required
             />
           </span>
           {errors.phoneNumber ? <span className="mt-1.5 block text-xs font-medium text-red-600">{errors.phoneNumber}</span> : null}

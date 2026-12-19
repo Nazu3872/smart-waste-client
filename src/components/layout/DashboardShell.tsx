@@ -60,6 +60,7 @@ const NAV: Record<Role, NavItem[]> = {
     { href: "/admin/operators", label: "Operators", icon: Users },
     { href: "/admin/areas", label: "Service Areas", icon: MapPin },
     { href: "/admin/recycling-centers", label: "Recycling Centers", icon: Factory },
+    { href: "/admin/profile", label: "Profile", icon: UserRound },
   ],
 };
 
@@ -129,7 +130,8 @@ export function DashboardShell({ role, children }: { role: Role; children: React
   };
 
   const items = NAV[role];
-  const profileHref = role === "customer" ? "/dashboard/profile" : role === "operator" ? "/operator/profile" : null;
+  const profileHref =
+    role === "customer" ? "/dashboard/profile" : role === "operator" ? "/operator/profile" : "/admin/profile";
   const showEcoBot = role === "customer" && pathname !== "/dashboard/assistant";
   const displayName = user?.name || ROLE_LABEL[role];
   const displayEmail = user?.email || "";
