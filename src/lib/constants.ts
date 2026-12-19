@@ -100,7 +100,7 @@ export const HOW_IT_WORKS = [
   },
   {
     title: "Pay securely & track recycling",
-    description: "Pay online through SSLCommerz and follow every item until it is processed and recycled at a partner center.",
+    description: "Pay online through our secure payment gateway (Stripe or SSLCommerz) and follow every item until it is processed and recycled at a partner center.",
   },
 ];
 
@@ -115,7 +115,7 @@ export const WHY_CHOOSE_US = [
   },
   {
     title: "Secure online payments",
-    description: "Payments are processed through SSLCommerz and verified on our server before your request is marked as paid.",
+    description: "Payments are processed through Stripe or SSLCommerz and verified on our server before your request is marked as paid.",
   },
   {
     title: "Real recycling impact",

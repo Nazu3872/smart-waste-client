@@ -63,7 +63,7 @@ const FAQS = [
   },
   {
     q: "When do I pay, and how?",
-    a: "You only pay after your waste has been collected and weighed. Once the operator confirms the final fee, your request moves to Awaiting Payment and you can pay securely online through SSLCommerz. Your request is marked Paid only after the payment is verified on our server.",
+    a: "You only pay after your waste has been collected and weighed. Once the operator confirms the final fee, your request moves to Awaiting Payment and you can pay securely online through Stripe or SSLCommerz. Your request is marked Paid only after the payment is verified on our server.",
   },
   {
     q: "Can I cancel a pickup request?",

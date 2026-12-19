@@ -36,7 +36,7 @@ const INCLUDED = [
   {
     icon: CreditCard,
     title: "Secure verified payments",
-    description: "Pay online through SSLCommerz once the final fee is ready. Payments are verified server-side before they count.",
+    description: "Pay online through Stripe or SSLCommerz once the final fee is ready. Payments are verified server-side before they count.",
   },
 ];
 
@@ -229,7 +229,7 @@ export default function ServicesPage() {
                 "When you submit a request, the current price per kg of each category is saved with that item.",
                 "After collection, the operator records the actual weight of each item — prices can never be edited by operators.",
                 "Your final fee is the sum of actual weight × saved price per kg for every item in the request.",
-                "Once the final fee is confirmed, you pay online through the secure SSLCommerz gateway.",
+                "Once the final fee is confirmed, you pay online through the secure Stripe or SSLCommerz gateway.",
               ].map((step, idx) => (
                 <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-muted">
                   <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest font-display text-[11px] font-bold text-[#C9F26B]">
