@@ -119,3 +119,4 @@ public/
 2. Framework preset: Next.js.
 3. Add every variable from the environment table; point `NEXT_PUBLIC_API_URL` at the server URL (`https://smart-waste-server-rouge.vercel.app`) and `BETTER_AUTH_URL` / `NEXT_PUBLIC_APP_URL` at the client URL (`https://smart-waste-client.vercel.app`).
 4. If Google login is enabled, add the production URL to the OAuth authorized origins and redirect URIs.
+5. `vercel.json` sets `regions: ["sin1"]` so Next.js server functions (Better Auth API routes) run in Singapore, close to the MongoDB Atlas cluster. Category images in `public/categories/*.jpg` are compressed to 800 px wide (~655 KB total instead of ~2.8 MB).
