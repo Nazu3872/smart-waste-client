@@ -51,6 +51,7 @@ const NAV: Record<Role, NavItem[]> = {
     { href: "/operator/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
     { href: "/operator/requests", label: "Assigned Requests", icon: ClipboardList },
     { href: "/operator/recycling", label: "Recycling", icon: Recycle },
+    { href: "/live-chat", label: "Live Chat", icon: Bot },
     { href: "/operator/profile", label: "Profile", icon: UserRound },
   ],
   admin: [
@@ -60,6 +61,7 @@ const NAV: Record<Role, NavItem[]> = {
     { href: "/admin/operators", label: "Operators", icon: Users },
     { href: "/admin/areas", label: "Service Areas", icon: MapPin },
     { href: "/admin/recycling-centers", label: "Recycling Centers", icon: Factory },
+    { href: "/live-chat", label: "Live Chat", icon: Bot },
     { href: "/admin/profile", label: "Profile", icon: UserRound },
   ],
 };

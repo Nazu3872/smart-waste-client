@@ -6,8 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { authClient, type SessionUser } from "@/lib/auth-client";
-import { ApiError, api, clearApiToken, getErrorMessage } from "@/lib/api";
-import { ROLE_HOME } from "@/lib/constants";
+import { api, clearApiToken, getErrorMessage, ApiError } from "@/lib/api";
+import { oauthCallback, safeRoleRedirect } from "@/lib/redirect";
 import { Spinner } from "@/components/ui/Skeleton";
 import type { MeProfile } from "@/lib/types";
 
@@ -18,14 +18,6 @@ const DEMO_ACCOUNTS = [
   { label: "Operator", email: "operator@smartwaste.com" },
 ];
 const DEMO_PASSWORD = "Demo@12345";
-
-function safeRedirect(redirect: string | null, role: "customer" | "operator" | "admin"): string {
-  const home = ROLE_HOME[role] || "/dashboard";
-  if (!redirect || !redirect.startsWith("/") || redirect.startsWith("//")) return home;
-  if (/^\/(login|register|api|auth)(\/|$|\?)/.test(redirect)) return home;
-  const prefix = role === "customer" ? "/dashboard" : role === "operator" ? "/operator" : "/admin";
-  return redirect === prefix || redirect.startsWith(`${prefix}/`) ? redirect : home;
-}
 
 export default function LoginClient() {
   const router = useRouter();
@@ -82,7 +74,7 @@ export default function LoginClient() {
       const role = (profile?.role || sessionUser?.role || "customer") as "customer" | "operator" | "admin";
 
       toast.success(`Welcome back${profile?.name ? `, ${profile.name.split(" ")[0]}` : ""}!`);
-      router.replace(safeRedirect(redirectParam, role));
+      router.replace(safeRoleRedirect(redirectParam, role));
       router.refresh();
     } catch (err) {
       toast.error(getErrorMessage(err));
@@ -97,7 +89,7 @@ export default function LoginClient() {
     }
     setGoogleLoading(true);
     try {
-      const { error } = await authClient.signIn.social({ provider: "google", callbackURL: "/auth/continue" });
+      const { error } = await authClient.signIn.social({ provider: "google", callbackURL: oauthCallback(redirectParam) });
       if (error) {
         toast.error(error.message || "Could not start Google sign-in. Please try again.");
         setGoogleLoading(false);

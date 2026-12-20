@@ -7,6 +7,7 @@ import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, Phone, UserRound } from "lu
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { clearApiToken, getErrorMessage } from "@/lib/api";
+import { oauthCallback, safeRoleRedirect } from "@/lib/redirect";
 import { Spinner } from "@/components/ui/Skeleton";
 
 const GOOGLE_ENABLED = process.env.NEXT_PUBLIC_GOOGLE_AUTH === "true";
@@ -17,10 +18,6 @@ export default function RegisterClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectParam = searchParams.get("redirect");
-  const safeRedirect =
-    redirectParam && redirectParam.startsWith("/") && !redirectParam.startsWith("//") && redirectParam.startsWith("/dashboard")
-      ? redirectParam
-      : null;
 
   const [form, setForm] = useState({ name: "", email: "", phoneNumber: "", password: "", confirmPassword: "" });
   const [showPassword, setShowPassword] = useState(false);
@@ -78,7 +75,7 @@ export default function RegisterClient() {
       }
       clearApiToken();
       toast.success("Welcome to SmartWaste! Your customer account is ready.");
-      router.replace(safeRedirect || "/dashboard");
+      router.replace(safeRoleRedirect(redirectParam, "customer"));
       router.refresh();
     } catch (err) {
       toast.error(getErrorMessage(err));
@@ -93,7 +90,7 @@ export default function RegisterClient() {
     }
     setGoogleLoading(true);
     try {
-      const { error } = await authClient.signIn.social({ provider: "google", callbackURL: "/auth/continue" });
+      const { error } = await authClient.signIn.social({ provider: "google", callbackURL: oauthCallback(redirectParam) });
       if (error) {
         toast.error(error.message || "Could not start Google sign-up. Please try again.");
         setGoogleLoading(false);
