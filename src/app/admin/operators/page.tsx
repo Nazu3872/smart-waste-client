@@ -190,7 +190,8 @@ export default function AdminOperatorsPage() {
       else if (!/[A-Za-z]/.test(form.password)) errs.password = "Password must contain at least one letter.";
       else if (!/[0-9]/.test(form.password)) errs.password = "Password must contain at least one number.";
     }
-    if (phone && !/^[0-9+\-\s()]{6,20}$/.test(phone)) errs.phoneNumber = "Enter a valid phone number (6–20 digits, may include + - ( )).";
+    if (!editing && !phone) errs.phoneNumber = "Phone number is required.";
+    else if (phone && !/^[0-9+\-\s()]{6,20}$/.test(phone)) errs.phoneNumber = "Enter a valid phone number (6–20 digits, may include + - ( )).";
     return errs;
   };
 
@@ -646,7 +647,7 @@ export default function AdminOperatorsPage() {
 
           <label className="block">
             <span className="label-text-sm">
-              Phone number <span className="font-normal text-muted">(optional)</span>
+              Phone number <span className="font-normal text-muted">({editing ? "optional" : "required"})</span>
             </span>
             <span className="relative mt-1.5 block">
               <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />

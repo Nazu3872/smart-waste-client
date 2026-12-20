@@ -14,7 +14,7 @@ const SECTIONS = [
   },
   {
     title: "2. Payment information",
-    body: "Online payments are processed by our payment gateway partners (Stripe or SSLCommerz). We never store full card numbers or wallet credentials on SmartWaste servers. We only keep the payment reference, amount, currency and status needed to mark your request as paid and to show your payment history.",
+    body: "Online payments are processed by Stripe, our payment gateway partner. We never store full card numbers or wallet credentials on SmartWaste servers. We only keep the payment reference, amount, currency and status needed to mark your request as paid and to show your payment history.",
   },
   {
     title: "3. How we use your information",

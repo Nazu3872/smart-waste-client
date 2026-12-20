@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, Sparkles } from "lucide-react";
@@ -23,6 +23,9 @@ export default function LoginClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectParam = searchParams.get("redirect");
+  const { data: session, isPending } = authClient.useSession();
+  const signedInUser = session?.user as SessionUser | undefined;
+  const activeSessionUser = signedInUser && signedInUser.isActive !== false ? signedInUser : undefined;
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -30,6 +33,13 @@ export default function LoginClient() {
   const [submitting, setSubmitting] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [formError, setFormError] = useState("");
+
+  // Signed-in users who open /login are sent straight to their role dashboard
+  // (or back to the safe in-app page they were trying to reach).
+  useEffect(() => {
+    if (isPending || !activeSessionUser) return;
+    router.replace(safeRoleRedirect(redirectParam, activeSessionUser.role));
+  }, [isPending, activeSessionUser, redirectParam, router]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,6 +115,17 @@ export default function LoginClient() {
     setPassword(DEMO_PASSWORD);
     setFormError("");
   };
+
+  if (isPending || activeSessionUser) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-3 py-20 text-center">
+        <Spinner className="h-7 w-7 text-[#0F6B46]" />
+        <p className="text-sm font-medium text-muted">
+          {activeSessionUser ? "You are already signed in — taking you to your dashboard…" : "Checking your session…"}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div>

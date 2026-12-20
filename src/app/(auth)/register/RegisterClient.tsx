@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, Phone, UserRound } from "lucide-react";
 import { toast } from "sonner";
-import { authClient } from "@/lib/auth-client";
+import { authClient, type SessionUser } from "@/lib/auth-client";
 import { clearApiToken, getErrorMessage } from "@/lib/api";
 import { oauthCallback, safeRoleRedirect } from "@/lib/redirect";
 import { Spinner } from "@/components/ui/Skeleton";
@@ -18,6 +18,16 @@ export default function RegisterClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectParam = searchParams.get("redirect");
+  const { data: session, isPending } = authClient.useSession();
+  const signedInUser = session?.user as SessionUser | undefined;
+  const activeSessionUser = signedInUser && signedInUser.isActive !== false ? signedInUser : undefined;
+
+  // Signed-in users who open /register are sent to their role dashboard instead
+  // of seeing the customer sign-up form again.
+  useEffect(() => {
+    if (isPending || !activeSessionUser) return;
+    router.replace(safeRoleRedirect(redirectParam, activeSessionUser.role));
+  }, [isPending, activeSessionUser, redirectParam, router]);
 
   const [form, setForm] = useState({ name: "", email: "", phoneNumber: "", password: "", confirmPassword: "" });
   const [showPassword, setShowPassword] = useState(false);
@@ -105,6 +115,17 @@ export default function RegisterClient() {
     `input h-12 w-full rounded-xl bg-white text-sm outline-none transition focus:border-[#0F6B46] ${
       errors[key] ? "border-red-300 focus:border-red-400" : "border-line"
     }`;
+
+  if (isPending || activeSessionUser) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-3 py-20 text-center">
+        <Spinner className="h-7 w-7 text-[#0F6B46]" />
+        <p className="text-sm font-medium text-muted">
+          {activeSessionUser ? "You are already signed in — taking you to your dashboard…" : "Checking your session…"}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div>

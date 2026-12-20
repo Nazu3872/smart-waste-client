@@ -26,11 +26,11 @@ const SECTIONS = [
   },
   {
     title: "5. Payments",
-    body: "Payment becomes available after collection, once the operator records actual weights and confirms the final fee. Payments are handled by Stripe or SSLCommerz and verified on our server before a request is marked Paid. A request is only treated as paid after server-side verification; screenshots or client-side confirmations are not sufficient.",
+    body: "Payment becomes available after collection, once the operator records actual weights and confirms the final fee. Payments are handled by Stripe and verified on our server before a request is marked Paid. A request is only treated as paid after server-side verification; screenshots or client-side confirmations are not sufficient.",
   },
   {
     title: "6. Recycling records and completion",
-    body: "After payment, the assigned operator processes every item at an active partner recycling center and records recyclable and non-recyclable weights that add up to the actual collected weight. A request is marked Completed once all items have been processed and the recycling is confirmed.",
+    body: "After payment, the assigned operator processes every item and records recyclable and non-recyclable weights that add up to the actual collected weight; items can optionally be linked to an active partner recycling center. A request is marked Completed once all items have been processed and the recycling is confirmed.",
   },
   {
     title: "7. Acceptable use",

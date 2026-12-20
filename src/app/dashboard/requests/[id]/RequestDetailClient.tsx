@@ -253,7 +253,7 @@ export default function RequestDetailClient({ params }: { params: Promise<{ id: 
           <div className="flex items-start gap-2.5 border-t border-orange-100 bg-orange-50/70 px-5 py-3.5 text-xs leading-relaxed text-orange-900 sm:px-6">
             <CreditCard className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
-              Your final fee of <span className="font-semibold">{formatTaka(fee)}</span> is ready. Pay securely through Stripe or SSLCommerz — your
+              Your final fee of <span className="font-semibold">{formatTaka(fee)}</span> is ready. Pay securely through Stripe — your
               request is marked as paid only after the payment is verified on our server.
             </span>
           </div>
@@ -262,8 +262,8 @@ export default function RequestDetailClient({ params }: { params: Promise<{ id: 
           <div className="flex items-start gap-2.5 border-t border-emerald-100 bg-emerald-50/70 px-5 py-3.5 text-xs leading-relaxed text-emerald-900 sm:px-6">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
-              Payment verified{paidPayment ? ` (transaction ${paidPayment.transactionId})` : ""}. Your waste is now being processed at a
-              partner recycling center — results will appear here as each item is completed.
+              Payment verified{paidPayment ? ` (transaction ${paidPayment.transactionId})` : ""}. Your waste is now being processed — results
+              will appear here as each item is completed.
             </span>
           </div>
         ) : null}

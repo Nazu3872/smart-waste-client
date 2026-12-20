@@ -182,11 +182,19 @@ export default function OperatorRecyclingClient({ params }: { params: Promise<{ 
       if (!errs.recyclable && !errs.nonRecyclable && Math.abs(round2(rec + non) - actual) > EPS) {
         errs.sum = `Recyclable (${round2(rec)} kg) + non-recyclable (${round2(non)} kg) must equal the actual weight (${actual} kg). Currently ${round2(rec + non)} kg.`;
       }
-      if (!form.recyclingCenterId) errs.center = "Select the recycling center that processed this item.";
-      else if (!centers.some((c) => c.id === form.recyclingCenterId)) errs.center = "Select an active recycling center from the list.";
     } else {
+      // Pending save: nothing is required yet, but any entered weight must be valid.
       if (recRaw !== "" && (!Number.isFinite(rec) || rec < 0)) errs.recyclable = "Recyclable weight cannot be negative.";
+      else if (recRaw !== "" && rec > actual + EPS) errs.recyclable = `Recyclable weight cannot exceed the actual collected weight (${actual} kg).`;
       if (nonRaw !== "" && (!Number.isFinite(non) || non < 0)) errs.nonRecyclable = "Non-recyclable weight cannot be negative.";
+      else if (nonRaw !== "" && non > actual + EPS) errs.nonRecyclable = `Non-recyclable weight cannot exceed the actual collected weight (${actual} kg).`;
+      if (!errs.recyclable && !errs.nonRecyclable && recRaw !== "" && nonRaw !== "" && round2(rec + non) > actual + EPS) {
+        errs.sum = `Recyclable + non-recyclable (${round2(rec + non)} kg) cannot exceed the actual weight (${actual} kg).`;
+      }
+    }
+    // The recycling center is optional, but if one is chosen it must be an active center.
+    if (!centersError && form.recyclingCenterId && !centers.some((c) => c.id === form.recyclingCenterId)) {
+      errs.center = "Select an active recycling center from the list, or leave it empty.";
     }
     if ((form.notes || "").length > 500) errs.notes = "Notes must be 500 characters or fewer.";
     return errs;
@@ -210,7 +218,7 @@ export default function OperatorRecyclingClient({ params }: { params: Promise<{ 
             itemId: it._id,
             recyclableWeight: round2(Number(recRaw)),
             nonRecyclableWeight: round2(Number(nonRaw)),
-            recyclingCenterId: form.recyclingCenterId,
+            recyclingCenterId: form.recyclingCenterId || null,
             notes: form.notes.trim(),
             status,
           }
@@ -252,12 +260,10 @@ export default function OperatorRecyclingClient({ params }: { params: Promise<{ 
   };
 
   const completeRecycling = async () => {
-    if (!request || completing || readOnly) return;
+    if (!request || completing || readOnly || !allProcessed) return;
     const ok = await confirm({
       title: "Complete recycling for this request?",
-      description: allProcessed
-        ? `All ${stats.total} item(s) are processed. Completing marks request ${request.requestNumber} as COMPLETED and notifies the customer. This cannot be undone.`
-        : `Not all items are saved as processed yet. The server will reject completion until every item is processed. Continue?`,
+      description: `All ${stats.total} item(s) are processed. Completing marks request ${request.requestNumber} as COMPLETED and notifies the customer. This cannot be undone.`,
       confirmLabel: "Complete recycling",
       tone: "default",
     });
@@ -385,9 +391,10 @@ export default function OperatorRecyclingClient({ params }: { params: Promise<{ 
               <button
                 type="button"
                 onClick={() => void completeRecycling()}
-                disabled={completing}
+                disabled={completing || !allProcessed}
+                title={allProcessed ? undefined : "Save every item as processed before completing recycling"}
                 className={cn(
-                  "btn h-11 min-h-0 gap-2 rounded-full px-6 text-sm shadow-none disabled:opacity-60",
+                  "btn h-11 min-h-0 gap-2 rounded-full px-6 text-sm shadow-none disabled:cursor-not-allowed disabled:opacity-50",
                   allProcessed ? "btn-primary shadow-lg shadow-emerald-900/15" : "border border-line bg-white text-ink hover:bg-cream"
                 )}
               >
@@ -415,7 +422,7 @@ export default function OperatorRecyclingClient({ params }: { params: Promise<{ 
             <Info className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               For each item, the <span className="font-semibold">recyclable + non-recyclable weights must equal the actual collected weight</span>.
-              Choose an active recycling center, then save each item as processed. You can save items as pending and finish them later.
+              Optionally choose an active recycling center, then save each item as processed. You can save items as pending and finish them later.
             </span>
           </div>
         )}
@@ -435,8 +442,8 @@ export default function OperatorRecyclingClient({ params }: { params: Promise<{ 
         <div className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-800">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
-            No active recycling centers are available. Ask the administrator to add or activate a recycling center before you can mark items as
-            processed.
+            No active recycling centers are available right now. A recycling center is optional, so you can still process items without one —
+            it will simply be left unlinked to a center.
           </span>
         </div>
       ) : null}
@@ -576,7 +583,9 @@ export default function OperatorRecyclingClient({ params }: { params: Promise<{ 
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <label className="block">
-                      <span className="label-text-sm">Recycling center</span>
+                      <span className="label-text-sm">
+                        Recycling center <span className="font-normal text-muted">(optional)</span>
+                      </span>
                       <span className="relative mt-1.5 block">
                         <Building2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
                         <select
@@ -589,7 +598,7 @@ export default function OperatorRecyclingClient({ params }: { params: Promise<{ 
                           )}
                           aria-invalid={Boolean(errs.center)}
                         >
-                          <option value="">Select a center…</option>
+                          <option value="">Select a center (optional)</option>
                           {centers.map((c) => (
                             <option key={c.id} value={c.id}>
                               {c.name}
@@ -689,7 +698,7 @@ export default function OperatorRecyclingClient({ params }: { params: Promise<{ 
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-50 text-[10px] font-bold text-[#0F6B46]">2</span>
-                <span>Pick the active recycling center where the material is processed.</span>
+                <span>Optionally pick the active recycling center where the material is processed.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-50 text-[10px] font-bold text-[#0F6B46]">3</span>

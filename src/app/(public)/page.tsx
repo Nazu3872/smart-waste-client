@@ -9,10 +9,12 @@ import {
   CalendarDays,
   CheckCircle2,
   ChevronDown,
+  ClipboardList,
   CreditCard,
   Droplets,
   FileText,
   Leaf,
+  ListChecks,
   Package,
   Recycle,
   Scale,
@@ -28,6 +30,9 @@ import type { Category, PublicStats } from "@/lib/types";
 import { formatNumber, formatTaka, truncate } from "@/lib/utils";
 
 const WHY_ICONS: LucideIcon[] = [Scale, Truck, ShieldCheck, Recycle];
+
+/** Simple icons for the five "How it works" steps, in the same order as HOW_IT_WORKS. */
+const HOW_ICONS: LucideIcon[] = [ListChecks, ClipboardList, ShieldCheck, Truck, Recycle];
 
 const ECO_TIPS = [
   {
@@ -63,7 +68,7 @@ const FAQS = [
   },
   {
     q: "When do I pay, and how?",
-    a: "You only pay after your waste has been collected and weighed. Once the operator confirms the final fee, your request moves to Awaiting Payment and you can pay securely online through Stripe or SSLCommerz. Your request is marked Paid only after the payment is verified on our server.",
+    a: "You only pay after your waste has been collected and weighed. Once the operator confirms the final fee, your request moves to Awaiting Payment and you can pay securely online through Stripe. Your request is marked Paid only after the payment is verified on our server.",
   },
   {
     q: "Can I cancel a pickup request?",
@@ -71,7 +76,7 @@ const FAQS = [
   },
   {
     q: "What happens after I pay?",
-    a: "The assigned operator processes every item at an active partner recycling center and records how much of the actual weight is recyclable and how much is non-recyclable. When all items are processed, your request is marked Completed and you get a notification.",
+    a: "The assigned operator processes every item and records how much of the actual weight is recyclable and how much is non-recyclable, optionally linked to a partner recycling center. When all items are processed, your request is marked Completed and you get a notification.",
   },
   {
     q: "What if I have several types of waste?",
@@ -121,6 +126,9 @@ export default function HomePage() {
       setCatLoading(false);
     }
   }, []);
+
+  // Floating hero price card uses a live active category (never a hardcoded price).
+  const heroCategory = categories.find((c) => /plastic/i.test(c.name)) || categories[0];
 
   useEffect(() => {
     void loadStats();
@@ -263,12 +271,14 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="animate-float absolute -left-3 top-24 hidden rounded-2xl border border-line bg-white px-4 py-3 shadow-xl shadow-forest/10 sm:block">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">Plastic waste</p>
-              <p className="font-display text-lg font-bold leading-tight text-ink">
-                ৳25 <span className="text-xs font-medium text-muted">/ kg</span>
-              </p>
-            </div>
+            {heroCategory ? (
+              <div className="animate-float absolute -left-3 top-24 hidden max-w-[13rem] rounded-2xl border border-line bg-white px-4 py-3 shadow-xl shadow-forest/10 sm:block">
+                <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-muted">{heroCategory.name}</p>
+                <p className="font-display text-lg font-bold leading-tight text-ink">
+                  ৳{formatNumber(heroCategory.pricePerKg)} <span className="text-xs font-medium text-muted">/ kg</span>
+                </p>
+              </div>
+            ) : null}
             <div className="animate-float-slow absolute -bottom-5 right-2 hidden items-center gap-2 rounded-2xl border border-line bg-white px-4 py-3 shadow-xl shadow-forest/10 sm:flex">
               <span className="grid h-8 w-8 place-items-center rounded-full bg-emerald-50 text-[#0F6B46]">
                 <BadgeCheck className="h-4 w-4" />
@@ -440,9 +450,11 @@ export default function HomePage() {
         </motion.div>
 
         <div className="relative mt-12">
-          <div className="absolute left-0 right-0 top-6 hidden h-px bg-line lg:block" aria-hidden="true" />
+          <div className="absolute left-0 right-0 top-7 hidden h-px bg-line lg:block" aria-hidden="true" />
           <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
-            {HOW_IT_WORKS.map((step, idx) => (
+            {HOW_IT_WORKS.map((step, idx) => {
+              const StepIcon = HOW_ICONS[idx] ?? ListChecks;
+              return (
               <motion.li
                 key={step.title}
                 {...FADE_UP}
@@ -450,14 +462,18 @@ export default function HomePage() {
                 className="relative"
               >
                 <div className="flex items-center gap-3 lg:flex-col lg:items-start">
-                  <span className="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-forest font-display text-base font-bold text-[#C9F26B] shadow-lg shadow-forest/15 ring-4 ring-cream">
-                    {idx + 1}
+                  <span className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-forest text-[#C9F26B] shadow-lg shadow-forest/15 ring-4 ring-cream">
+                    <StepIcon className="h-6 w-6" />
+                    <span className="absolute -right-1.5 -top-1.5 grid h-6 w-6 place-items-center rounded-full bg-[#C9F26B] font-display text-[11px] font-bold text-[#0C2B22] ring-2 ring-cream">
+                      {idx + 1}
+                    </span>
                   </span>
                   <h3 className="font-display text-base font-semibold text-ink lg:mt-4">{step.title}</h3>
                 </div>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted lg:pr-2">{step.description}</p>
               </motion.li>
-            ))}
+              );
+            })}
           </ol>
         </div>
 
@@ -492,7 +508,7 @@ export default function HomePage() {
                 {[
                   "Every item is weighed at your door and priced from the saved per-kg rate.",
                   "Recyclable and non-recyclable weights must add up to the actual collected weight.",
-                  "Each processed item is linked to a real, active recycling center.",
+                  "Each processed item can be linked to a real, active recycling center.",
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C9F26B]" />

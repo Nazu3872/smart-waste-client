@@ -32,9 +32,9 @@ function InstagramIcon({ className }: { className?: string }) {
 }
 
 const SOCIAL_LINKS = [
-  { label: "SmartWaste on X", href: "https://x.com", icon: XIcon },
-  { label: "SmartWaste on Facebook", href: "https://facebook.com", icon: FacebookIcon },
-  { label: "SmartWaste on Instagram", href: "https://instagram.com", icon: InstagramIcon },
+  { label: "SmartWaste on X", href: "https://x.com/smartwaste", icon: XIcon },
+  { label: "SmartWaste on Facebook", href: "https://facebook.com/smartwaste", icon: FacebookIcon },
+  { label: "SmartWaste on Instagram", href: "https://instagram.com/smartwaste", icon: InstagramIcon },
 ];
 
 export function Footer() {
@@ -208,7 +208,7 @@ export function Footer() {
 
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-5 py-5 text-xs text-white/50 sm:flex-row sm:px-8">
-          <p>© SmartWaste. All rights reserved.</p>
+          <p>© 2026 SmartWaste. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
             <Link href="/privacy" className="transition hover:text-[#C9F26B]">
               Privacy Policy

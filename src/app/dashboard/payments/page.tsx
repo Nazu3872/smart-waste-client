@@ -366,7 +366,9 @@ export default function CustomerPaymentsPage() {
               <p className="mt-3 font-display text-3xl font-bold text-ink">{formatTaka(detail.amount)}</p>
               <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
                 <PaymentRecordBadge status={detail.status} />
-                <span className="text-[11px] text-muted">{detail.currency || "BDT"} · {detail.gateway || "sslcommerz"}</span>
+                <span className="text-[11px] text-muted">
+                  {detail.currency || "BDT"} · {detail.gateway === "stripe" ? "Stripe" : "Online payment"}
+                </span>
               </div>
               {detailLoading ? <p className="mt-2 text-[11px] text-muted">Refreshing latest status…</p> : null}
             </div>

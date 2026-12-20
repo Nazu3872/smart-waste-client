@@ -35,7 +35,7 @@ const VALUES = [
   {
     icon: HeartHandshake,
     title: "Responsible recycling",
-    description: "Every processed item is split into recyclable and non-recyclable portions and linked to a real partner recycling center.",
+    description: "Every processed item is split into recyclable and non-recyclable portions and can be linked to a real partner recycling center.",
   },
   {
     icon: Sparkles,
@@ -157,7 +157,7 @@ export default function AboutPage() {
             {[
               { icon: Truck, stat: "Doorstep", label: "Collection after admin approval and operator scheduling" },
               { icon: BadgeCheck, stat: "Verified", label: "Payments verified server-side before marking a request paid" },
-              { icon: Recycle, stat: "Tracked", label: "Item-level recycling records at active partner centers" },
+              { icon: Recycle, stat: "Tracked", label: "Item-level recycling records, optionally linked to partner centers" },
             ].map((item) => (
               <div key={item.stat} className="flex flex-col rounded-3xl border border-line bg-cream/60 p-5">
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-forest text-[#C9F26B]">

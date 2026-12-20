@@ -4,7 +4,7 @@ import { Logo } from "@/components/layout/Logo";
 
 const POINTS = [
   { icon: Truck, title: "Doorstep pickup on your schedule", text: "Choose a date and time slot — we confirm it with an assigned operator." },
-  { icon: ShieldCheck, title: "Pay only after weighing", text: "Secure Stripe or SSLCommerz payments once the final fee from actual weights is ready." },
+  { icon: ShieldCheck, title: "Pay only after weighing", text: "Secure Stripe payments once the final fee from actual weights is ready." },
   { icon: Recycle, title: "Follow every item to recycling", text: "See recyclable and non-recyclable results for each category you send." },
 ];
 

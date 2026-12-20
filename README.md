@@ -38,15 +38,15 @@ The admin is created by `npm run seed:admin` in the server repo; operator and cu
 | Operator | `/operator/dashboard`, `/operator/requests`, `/operator/requests/[id]`, `/operator/recycling`, `/operator/recycling/[id]`, `/operator/profile` |
 | Admin | `/admin/dashboard`, `/admin/categories`, `/admin/operators`, `/admin/areas`, `/admin/recycling-centers`, `/admin/requests`, `/admin/requests/[id]` |
 
-Signing in redirects each role to its home: customer â†’ `/dashboard`, operator â†’ `/operator/dashboard`, admin â†’ `/admin/dashboard`.
+Signing in redirects each role to its home: customer → `/dashboard`, operator → `/operator/dashboard`, admin → `/admin/dashboard`. Signed-in users who open `/login` or `/register` are redirected straight to their role dashboard.
 
 ## Features
 
 **Public** - hero with live platform stats, dynamic waste categories, why-choose-us, a five-step "how it works", recycling awareness, eco tips and FAQ. A round **EcoBot chat** launcher floats at the bottom-right of every page (hidden on the full-page assistant); clicking it opens a Messenger-style chat popup right on the same page, with suggestion chips, a start-over button and conversation history kept for the browser tab. It works without signing in and calls the public Gemini-powered AI endpoint. About, Services (pricing from active categories) and Waste Categories (details modal with accepted examples and price/kg plus a Request Pickup shortcut). Email/password registration for customers only, optional Google sign-in, and custom 404 / error / unauthorized / access-denied pages.
 
-**Customer** — dashboard with request, pickup, waste, payment and recycling summaries; a five-step pickup form (area, date and slot, items with estimated weights, optional photo, notes); searchable/filterable/sortable/paginated request list; request detail with a status timeline, cancellation before collection and Pay Now; Stripe / SSLCommerz checkout, payment result page, payment history with detail modal; profile management; and the EcoBot Gemini assistant.
+**Customer** — dashboard with request, pickup, waste, payment and recycling summaries; a five-step pickup form (area, date and slot, items with estimated weights, optional photo, notes); searchable/filterable/sortable/paginated request list; request detail with a status timeline, cancellation before collection and Pay Now; Stripe Checkout, payment result page, payment history with detail modal; profile management; and the EcoBot Gemini assistant.
 
-**Operator** — dashboard with assigned-work cards, monthly collections, waste-by-category charts and status overview; assigned requests only, with search, filters, sorting and pagination; schedule confirmation; collection recording with actual weight per item, collection date, notes and proof photo; server-calculated final fee confirmation; and recycling processing (recyclable/non-recyclable split per item, active center, save as pending or processed, then complete).
+**Operator** — dashboard with assigned-work cards, monthly collections, waste-by-category charts and status overview; assigned requests only, with search, filters, sorting and pagination; schedule confirmation; collection recording with actual weight per item, collection date, notes and proof photo; server-calculated final fee confirmation; and recycling processing (recyclable/non-recyclable split per item, optional recycling center, save as pending or processed, then complete once every item is processed).
 
 **Admin** — nine KPI cards, aggregation charts, area-wise performance, recycling-center performance, status and payment distributions; waste category CRUD with ImgBB/Cloudinary image uploads and example chips (used categories deactivate instead of delete); operator management with one-time credential dialog and history-aware deletion; service area and recycling center CRUD with `409`-aware deletion; all requests with advanced search, multi-filter, sorting, pagination, approve + assign, reject, reassign, cancel and guarded delete; in-app notifications.
 
@@ -97,11 +97,11 @@ The client and the server must point at the **same** MongoDB database, because B
 
 ```
 src/
-â”œâ”€â”€ app/            # public, auth, customer, operator and admin routes
-â”œâ”€â”€ components/     # UI, layout, charts and shared request parts
-â””â”€â”€ lib/            # auth, API client, types, constants, helpers
+├── app/            # public, auth, customer, operator and admin routes
+├── components/     # UI, layout, charts and shared request parts
+└── lib/            # auth, API client, types, constants, helpers
 public/
-â””â”€â”€ categories/     # category illustrations
+└── categories/     # category illustrations
 ```
 
 ## Scripts
