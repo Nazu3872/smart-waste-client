@@ -216,6 +216,9 @@ export function Footer() {
             <Link href="/terms" className="transition hover:text-[#C9F26B]">
               Terms &amp; Conditions
             </Link>
+            <Link href="/credits" className="transition hover:text-[#C9F26B]">
+              Photo credits
+            </Link>
             <span className="hidden sm:inline">Cleaner neighbourhoods, one pickup at a time.</span>
           </div>
         </div>
