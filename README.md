@@ -32,7 +32,7 @@ The admin is created by `npm run seed:admin` in the server repo; operator and cu
 
 | Area | Paths |
 | --- | --- |
-| Public | `/`, `/about`, `/services`, `/waste-categories`, `/live-chat`, `/credits` |
+| Public | `/`, `/about`, `/services`, `/waste-categories`, `/credits` (`/live-chat` opens the chat on the home page) |
 | Auth | `/login`, `/register` |
 | Customer | `/dashboard`, `/dashboard/request-pickup`, `/dashboard/requests`, `/dashboard/requests/[id]`, `/dashboard/payments`, `/dashboard/payments/result`, `/dashboard/assistant`, `/dashboard/profile` |
 | Operator | `/operator/dashboard`, `/operator/requests`, `/operator/requests/[id]`, `/operator/recycling`, `/operator/recycling/[id]`, `/operator/profile` |
@@ -42,7 +42,7 @@ Signing in redirects each role to its home: customer â†’ `/dashboard`, oper
 
 ## Features
 
-**Public** — hero with live platform stats, dynamic waste categories, why-choose-us, a five-step “how it works”, recycling awareness, eco tips and FAQ. A visible **Live Chat** entry (navbar, footer and floating button on every public page) opens `/live-chat`: guests see a sign-in gate and any signed-in role can chat with EcoBot. About, Services (pricing from active categories) and Waste Categories (details modal with accepted examples and price/kg plus a Request Pickup shortcut). Email/password registration for customers only, optional Google sign-in, and custom 404 / error / unauthorized / access-denied pages.
+**Public** - hero with live platform stats, dynamic waste categories, why-choose-us, a five-step "how it works", recycling awareness, eco tips and FAQ. A round **EcoBot chat** launcher floats at the bottom-right of every page (hidden on the full-page assistant); clicking it opens a Messenger-style chat popup right on the same page, with suggestion chips, a start-over button and conversation history kept for the browser tab. It works without signing in and calls the public Gemini-powered AI endpoint. About, Services (pricing from active categories) and Waste Categories (details modal with accepted examples and price/kg plus a Request Pickup shortcut). Email/password registration for customers only, optional Google sign-in, and custom 404 / error / unauthorized / access-denied pages.
 
 **Customer** — dashboard with request, pickup, waste, payment and recycling summaries; a five-step pickup form (area, date and slot, items with estimated weights, optional photo, notes); searchable/filterable/sortable/paginated request list; request detail with a status timeline, cancellation before collection and Pay Now; Stripe / SSLCommerz checkout, payment result page, payment history with detail modal; profile management; and the EcoBot Gemini assistant.
 

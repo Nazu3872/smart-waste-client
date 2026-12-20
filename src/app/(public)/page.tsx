@@ -590,11 +590,8 @@ export default function HomePage() {
               Frequently asked questions
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-muted">
-              Quick answers about pricing, payments, cancellations and recycling. Still curious? Open{" "}
-              <Link href="/live-chat" className="font-semibold text-[#0F6B46] hover:underline">
-                Live Chat
-              </Link>{" "}
-              and ask EcoBot — sign in with any SmartWaste account to start chatting.
+              Quick answers about pricing, payments, cancellations and recycling. Still curious? Tap the chat button at
+              the bottom-right and ask EcoBot — no sign-in needed.
             </p>
             <div className="mt-6 rounded-3xl border border-line bg-cream/70 p-5">
               <p className="flex items-center gap-2 font-display text-sm font-semibold text-ink">
@@ -604,16 +601,12 @@ export default function HomePage() {
                 Need a hand choosing categories?
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Check the accepted examples on the waste categories page or ask EcoBot in Live Chat.
+                Check the accepted examples on the waste categories page or ask EcoBot using the chat button at the
+                bottom-right.
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-                <Link href="/waste-categories" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F6B46] hover:underline">
-                  Explore waste categories <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link href="/live-chat" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F6B46] hover:underline">
-                  Start live chat <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+              <Link href="/waste-categories" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F6B46] hover:underline">
+                Explore waste categories <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </motion.div>
 

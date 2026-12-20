@@ -117,11 +117,6 @@ export function Footer() {
                 Waste categories
               </Link>
             </li>
-            <li>
-              <Link href="/live-chat" className="inline-flex items-center gap-1.5 transition hover:text-[#C9F26B]">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> Live Chat with EcoBot
-              </Link>
-            </li>
           </ul>
         </div>
 

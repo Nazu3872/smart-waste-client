@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { LiveChatWidget } from "@/components/chat/LiveChatWidget";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -11,9 +10,6 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       </Suspense>
       <main className="flex-1">{children}</main>
       <Footer />
-      <Suspense fallback={null}>
-        <LiveChatWidget />
-      </Suspense>
     </div>
   );
 }

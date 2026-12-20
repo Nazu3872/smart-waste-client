@@ -51,7 +51,6 @@ const NAV: Record<Role, NavItem[]> = {
     { href: "/operator/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
     { href: "/operator/requests", label: "Assigned Requests", icon: ClipboardList },
     { href: "/operator/recycling", label: "Recycling", icon: Recycle },
-    { href: "/live-chat", label: "Live Chat", icon: Bot },
     { href: "/operator/profile", label: "Profile", icon: UserRound },
   ],
   admin: [
@@ -61,7 +60,6 @@ const NAV: Record<Role, NavItem[]> = {
     { href: "/admin/operators", label: "Operators", icon: Users },
     { href: "/admin/areas", label: "Service Areas", icon: MapPin },
     { href: "/admin/recycling-centers", label: "Recycling Centers", icon: Factory },
-    { href: "/live-chat", label: "Live Chat", icon: Bot },
     { href: "/admin/profile", label: "Profile", icon: UserRound },
   ],
 };
@@ -134,7 +132,6 @@ export function DashboardShell({ role, children }: { role: Role; children: React
   const items = NAV[role];
   const profileHref =
     role === "customer" ? "/dashboard/profile" : role === "operator" ? "/operator/profile" : "/admin/profile";
-  const showEcoBot = role === "customer" && pathname !== "/dashboard/assistant";
   const displayName = user?.name || ROLE_LABEL[role];
   const displayEmail = user?.email || "";
 
@@ -332,19 +329,6 @@ export function DashboardShell({ role, children }: { role: Role; children: React
           </motion.div>
         </main>
       </div>
-
-      {showEcoBot ? (
-        <Link
-          href="/dashboard/assistant"
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-forest py-3 pl-3 pr-4 text-sm font-semibold text-white shadow-xl shadow-forest/30 transition hover:-translate-y-0.5 hover:bg-forest-800"
-          aria-label="Open EcoBot AI assistant"
-        >
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-lime-brand text-forest">
-            <Bot className="h-[18px] w-[18px]" />
-          </span>
-          <span className="hidden sm:inline">Ask EcoBot</span>
-        </Link>
-      ) : null}
     </div>
   );
 }

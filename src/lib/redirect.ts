@@ -6,7 +6,7 @@ const SHARED_REDIRECTS = ["/live-chat"];
 
 /**
  * Keeps a post-login redirect on the app and inside the user's own area
- * (or a shared page open to every role, such as Live Chat).
+ * (or a shared link open to every role).
  */
 export function safeRoleRedirect(redirect: string | null | undefined, role: Role): string {
   const home = ROLE_HOME[role] || "/dashboard";

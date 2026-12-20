@@ -17,7 +17,6 @@ const LINKS = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/waste-categories", label: "Categories" },
-  { href: "/live-chat", label: "Live Chat" },
 ];
 
 const PROFILE_HREF: Record<SessionUser["role"], string> = {
@@ -106,16 +105,10 @@ export function Navbar() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition",
+                  "rounded-full px-4 py-2 text-sm font-medium transition",
                   active ? "bg-forest text-lime-brand shadow-sm" : "text-ink/75 hover:bg-cream hover:text-ink"
                 )}
               >
-                {link.href === "/live-chat" ? (
-                  <span
-                    className={cn("h-1.5 w-1.5 rounded-full", active ? "bg-[#C9F26B]" : "bg-emerald-500")}
-                    aria-hidden="true"
-                  />
-                ) : null}
                 {link.label}
               </Link>
             );
@@ -217,16 +210,10 @@ export function Navbar() {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition",
+                      "block rounded-xl px-4 py-2.5 text-sm font-medium transition",
                       active ? "bg-forest text-lime-brand" : "text-ink hover:bg-white"
                     )}
                   >
-                    {link.href === "/live-chat" ? (
-                      <span
-                        className={cn("h-1.5 w-1.5 rounded-full", active ? "bg-[#C9F26B]" : "bg-emerald-500")}
-                        aria-hidden="true"
-                      />
-                    ) : null}
                     {link.label}
                   </Link>
                 );

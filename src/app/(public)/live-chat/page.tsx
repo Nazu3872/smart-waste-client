@@ -1,12 +1,6 @@
-import type { Metadata } from "next";
-import { LiveChatClient } from "./LiveChatClient";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Live Chat with EcoBot — SmartWaste",
-  description:
-    "Chat with EcoBot, SmartWaste's AI recycling assistant, for waste sorting, composting and pickup guidance.",
-};
-
-export default function LiveChatPage() {
-  return <LiveChatClient />;
+/** Old Live Chat link: open the floating EcoBot chat on the home page. */
+export default function LiveChatRedirectPage() {
+  redirect("/?chat=open");
 }
