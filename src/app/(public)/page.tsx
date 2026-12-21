@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -216,44 +217,17 @@ export default function HomePage() {
                 </span>
               </div>
 
-              {/* Illustration */}
-              <div className="relative mt-5 flex items-center justify-center">
-                <svg viewBox="0 0 420 250" className="h-auto w-full max-w-[420px]" role="img" aria-label="Illustration of sorted recyclable waste">
-                  <circle cx="210" cy="128" r="104" fill="rgba(201,242,107,0.10)" />
-                  <circle cx="210" cy="128" r="74" fill="rgba(201,242,107,0.10)" />
-                  {/* big bin */}
-                  <rect x="160" y="72" width="100" height="128" rx="16" fill="#F8F7F1" />
-                  <rect x="160" y="72" width="100" height="26" rx="13" fill="#E7E5DA" />
-                  <rect x="186" y="58" width="48" height="18" rx="9" fill="#E7E5DA" />
-                  <path d="M184 120h52M184 146h52M184 172h52" stroke="#0F6B46" strokeOpacity="0.22" strokeWidth="6" strokeLinecap="round" />
-                  <path d="M208 118c14-2.6 22.5-10.4 26-25-13.4 3-22 10.4-26 25Z" fill="#0F6B46" />
-                  <path d="M208 118c-6-7.6-4.6-16 .5-22.6" stroke="#C9F26B" strokeWidth="3.4" strokeLinecap="round" fill="none" />
-                  {/* bottle */}
-                  <g transform="translate(54 104)">
-                    <rect x="16" y="0" width="18" height="12" rx="4" fill="#4A9BB8" />
-                    <path d="M12 14h26l7 20v52a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8V34l7-20Z" fill="#8FD0E8" />
-                    <rect x="12" y="46" width="32" height="18" fill="#F8F7F1" opacity="0.85" />
-                    <path d="M5 34h46" stroke="#4A9BB8" strokeWidth="3" />
-                  </g>
-                  {/* cardboard/paper stack */}
-                  <g transform="translate(300 128)">
-                    <rect x="0" y="24" width="84" height="48" rx="8" fill="#F2B84B" />
-                    <rect x="10" y="6" width="64" height="40" rx="7" fill="#F7CE7E" transform="rotate(-7 42 26)" />
-                    <path d="M36 12l10 14-10 14" stroke="#B77E1E" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                  </g>
-                  {/* glass jar */}
-                  <g transform="translate(52 52)">
-                    <rect x="12" y="0" width="28" height="12" rx="5" fill="#C9F26B" />
-                    <rect x="6" y="14" width="40" height="52" rx="12" fill="#B9E4C9" />
-                    <rect x="11" y="34" width="30" height="20" rx="5" fill="#F8F7F1" opacity="0.8" />
-                  </g>
-                  {/* leaf sprigs */}
-                  <path d="M118 206c10-18 26-26 46-26" stroke="#C9F26B" strokeWidth="4" strokeLinecap="round" fill="none" />
-                  <path d="M332 70c10 6 14 16 12 28-12-2-18-10-18-22" fill="#C9F26B" />
-                  <path d="M86 190c-10 2-18 9-22 20 12 0 20-6 24-16" fill="#C9F26B" />
-                  <circle cx="320" cy="52" r="6" fill="#F2B84B" />
-                  <circle cx="88" cy="62" r="4" fill="#F2B84B" />
-                </svg>
+              {/* Hero photo */}
+              <div className="relative mt-5 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+                <Image
+                  src="/hero-collection.webp"
+                  alt="Waste collection worker in a hi-vis green uniform moving recycling carts beside a collection truck"
+                  width={900}
+                  height={540}
+                  preload
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 480px, 460px"
+                  className="h-auto w-full object-cover"
+                />
               </div>
 
               <div className="relative mt-3 grid grid-cols-3 gap-2.5">

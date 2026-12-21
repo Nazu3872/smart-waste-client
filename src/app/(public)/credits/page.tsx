@@ -9,6 +9,16 @@ export const metadata: Metadata = {
 
 const CREDITS = [
   {
+    category: "Home hero",
+    title: "Worker taking trash out, Greenville",
+    author: "Rawpixel (public domain)",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    source: "https://www.rawpixel.com/image/9658935/image-person-public-domain-works",
+    image: "/hero-collection.webp",
+    alt: "Waste collection worker in a hi-vis green uniform moving recycling carts beside a collection truck",
+  },
+  {
     category: "Plastic Waste",
     title: "Bales of PET bottles closeup",
     author: "Grendelkhan",
@@ -82,7 +92,7 @@ export default function ImageCreditsPage() {
         Real photos, properly credited
       </h1>
       <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">
-        Our waste category photos are real photographs from Wikimedia Commons. Each image is reused under its
+        Our waste category photos and homepage hero photo are real photographs. Each image is reused under its
         photographer&apos;s licence, with the original source and attribution listed below.
       </p>
 
